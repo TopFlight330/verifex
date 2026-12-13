@@ -218,7 +218,7 @@ function App() {
           <button className="btn-primary" onClick={handleWelcomeNext}>
             Continue
           </button>
-          <div className="version-text">V14.938.9023</div>
+          <div className="version-text">V14.938.9024</div>
         </div>
       </div>
     );
