@@ -69,6 +69,13 @@ const IconSuccess = () => (
   </svg>
 );
 
+const IconVerifex = () => (
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#667eea" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M9 11l3 3L22 4" />
+    <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+  </svg>
+);
+
 function App() {
   const [step, setStep] = useState('welcome');
   const [selectedPerson, setSelectedPerson] = useState(null);
@@ -185,7 +192,9 @@ function App() {
     return (
       <div className="container">
         <div className="screen">
-          <div className="logo">Verifex</div>
+          <div className="logo-icon">
+            <IconVerifex />
+          </div>
           <h1>Identity Verification</h1>
           <p className="description">
             To access your documents, you need to verify your identity by providing a government-issued document

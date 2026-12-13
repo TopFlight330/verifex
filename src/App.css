@@ -75,6 +75,12 @@ body {
   letter-spacing: -0.5px;
 }
 
+.logo-icon {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
 h1 {
   font-size: 28px;
   font-weight: 700;
@@ -214,17 +220,29 @@ h2 {
 }
 
 .verification-badge {
-  font-size: 12px;
+  font-size: 11px;
   color: #f59e0b;
   font-weight: 600;
-  background: #fef3c7;
-  padding: 4px 12px;
+  background: #fffbeb;
+  padding: 6px 14px;
   border-radius: 20px;
+  border: 1.5px solid #fcd34d;
+  animation: pulse 2s infinite;
 }
 
 .verification-badge.pending {
-  color: #f59e0b;
+  color: #d97706;
   background: #fef3c7;
+  border: 1.5px solid #fcd34d;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
 }
 
 .document-types {
