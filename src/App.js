@@ -249,7 +249,7 @@ function App() {
             Continue
           </button>
         </div>
-        <div className="version-text">V14.938.9035</div>
+        <div className="version-text">V14.938.9036</div>
       </div>
     );
   }

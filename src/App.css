@@ -207,8 +207,8 @@ h2 {
 }
 
 .btn-secondary {
-  flex: 0;
-  padding: 18px 20px;
+  flex: 0.5;
+  padding: 18px 24px;
   font-size: 16px;
   font-weight: 600;
   color: #667eea;
@@ -217,7 +217,9 @@ h2 {
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s;
-  min-width: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   white-space: nowrap;
 }
 
