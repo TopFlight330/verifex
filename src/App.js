@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import './App.css';
 
-const VERSION = 'V14.938.9100';
+const VERSION = 'V14.938.9101';
 
 const PEOPLE = [
   { id: 1, name: 'Thomas Müller' },
