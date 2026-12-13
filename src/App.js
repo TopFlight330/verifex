@@ -1,6 +1,8 @@
 import React, { useState, useRef } from 'react';
 import './App.css';
 
+const VERSION = 'V14.938.9100';
+
 const PEOPLE = [
   { id: 1, name: 'Thomas Müller' },
   { id: 2, name: 'Nicolas Favre' },
@@ -8,22 +10,22 @@ const PEOPLE = [
 ];
 
 const DOCUMENT_TYPES = [
-  { id: 'driver', label: 'Driver License', icon: 'driver' },
-  { id: 'id', label: 'Identity Card', icon: 'id' },
-  { id: 'passport', label: 'Passport', icon: 'passport' },
+  { id: 'driver', label: 'Driver License' },
+  { id: 'id', label: 'Identity Card' },
+  { id: 'passport', label: 'Passport' },
 ];
 
 const IconDriver = () => (
-  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#667eea" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="2" y="6" width="20" height="12" rx="2" />
-    <circle cx="7" cy="15" r="2" />
-    <circle cx="17" cy="15" r="2" />
+    <circle cx="7" cy="15" r="1.6" />
+    <circle cx="17" cy="15" r="1.6" />
     <line x1="2" y1="10" x2="22" y2="10" />
   </svg>
 );
 
 const IconID = () => (
-  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#667eea" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="4" width="18" height="16" rx="2" />
     <circle cx="12" cy="10" r="2.5" />
     <path d="M8 14c1-1 3-2 4-2s3 1 4 2" />
@@ -32,7 +34,7 @@ const IconID = () => (
 );
 
 const IconPassport = () => (
-  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#667eea" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" />
     <circle cx="12" cy="10" r="3" />
     <path d="M8 16h8" />
@@ -40,48 +42,56 @@ const IconPassport = () => (
 );
 
 const IconDocument = () => (
-  <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#667eea" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
     <polyline points="13 2 13 9 20 9" />
   </svg>
 );
 
 const IconFace = () => (
-  <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#667eea" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="12" cy="12" r="10" />
-    <circle cx="8" cy="10" r="2" />
-    <circle cx="16" cy="10" r="2" />
-    <path d="M8 14c1 1 2 2 4 2s3-1 4-2" />
+    <circle cx="8.5" cy="10" r="1.3" />
+    <circle cx="15.5" cy="10" r="1.3" />
+    <path d="M8.5 14.5c1 1 2 1.5 3.5 1.5s2.5-.5 3.5-1.5" />
   </svg>
 );
 
-const IconCheckmark = () => (
-  <svg viewBox="0 0 24 24" width="80" height="80" fill="none" stroke="#10b981" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="12" r="11" />
-    <path d="M8 12l3 3 5-5" />
+const IconCheck = () => (
+  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20 6L9 17l-5-5" />
   </svg>
 );
 
-const IconSuccess = () => (
-  <svg viewBox="0 0 24 24" width="80" height="80" fill="none" stroke="#667eea" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-    <polyline points="22 4 12 14.01 9 11.01" />
+const IconMail = () => (
+  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="M3 7l9 6 9-6" />
   </svg>
 );
 
-const IconVerifex = () => (
-  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M9 11l3 3L22 4" />
-    <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+const IconVerifex = ({ size = 24 }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 2l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V5l7-3z" />
+    <path d="M9 11.5l2 2 4-4.5" />
   </svg>
 );
 
-const LogoHeader = () => (
-  <div className="logo-header">
-    <IconVerifex />
-    <span>Verifex</span>
-  </div>
-);
+function Card({ children, footer, align = 'center' }) {
+  return (
+    <div className="stage">
+      <div className="card">
+        <header className="brand">
+          <IconVerifex size={22} />
+          <span>Verifex</span>
+        </header>
+        <div className={`card-body align-${align}`}>{children}</div>
+        {footer && <footer className="card-actions">{footer}</footer>}
+      </div>
+      <div className="version">{VERSION}</div>
+    </div>
+  );
+}
 
 function App() {
   const [step, setStep] = useState('welcome');
@@ -123,29 +133,26 @@ function App() {
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
       ctx.drawImage(video, 0, 0);
-      const photoData = canvas.toDataURL('image/jpeg');
-      setPhoto(photoData);
+      setPhoto(canvas.toDataURL('image/jpeg'));
       stopCamera();
     }
   };
 
-  const handleWelcomeNext = () => {
-    setStep('selectPerson');
+  const runUpload = (nextStep) => {
+    setUploadProgress(0);
+    const interval = setInterval(() => {
+      setUploadProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setStep(nextStep);
+          return 100;
+        }
+        return prev + 10;
+      });
+    }, 1000);
   };
 
-  const handleSelectPerson = (person) => {
-    setSelectedPerson(person);
-  };
-
-  const handlePersonContinue = () => {
-    if (selectedPerson) {
-      setStep('selectDocument');
-    }
-  };
-
-  const handleSelectDocument = (docType) => {
-    setSelectedDocType(docType);
-  };
+  const handlePersonContinue = () => selectedPerson && setStep('selectDocument');
 
   const handleDocumentContinue = () => {
     if (selectedDocType) {
@@ -157,18 +164,7 @@ function App() {
   const handleDocumentCapture = () => {
     capturePhoto(setDocumentPhoto);
     setStep('uploadingDocument');
-    setUploadProgress(0);
-
-    const interval = setInterval(() => {
-      setUploadProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setStep('documentPreview');
-          return 100;
-        }
-        return prev + 10;
-      });
-    }, 1000);
+    runUpload('documentPreview');
   };
 
   const handleDocumentContinueFromPreview = () => {
@@ -179,27 +175,12 @@ function App() {
   const handleFaceCapture = () => {
     capturePhoto(setFacePhoto);
     setStep('uploadingFace');
-    setUploadProgress(0);
-
-    const interval = setInterval(() => {
-      setUploadProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setStep('facePreview');
-          return 100;
-        }
-        return prev + 10;
-      });
-    }, 1000);
+    runUpload('facePreview');
   };
 
   const handleFaceContinueFromPreview = () => {
     stopCamera();
-    const newVerified = {
-      ...verifiedPeople,
-      [selectedPerson.id]: true,
-    };
-    setVerifiedPeople(newVerified);
+    setVerifiedPeople({ ...verifiedPeople, [selectedPerson.id]: true });
     setStep('thankYou');
   };
 
@@ -207,7 +188,6 @@ function App() {
     setDocumentPhoto(null);
     setFacePhoto(null);
     setSelectedDocType(null);
-
     if (Object.keys(verifiedPeople).length === 3) {
       setStep('finished');
     } else {
@@ -216,251 +196,208 @@ function App() {
     }
   };
 
-  const handleClose = () => {
-    window.close();
+  const backToCameraRetake = (cameraStep, facing) => {
+    setStep(cameraStep);
+    setTimeout(() => startCamera(facing), 100);
   };
+
+  // ---- Card-based screens ----
 
   if (step === 'welcome') {
     return (
-      <div className="container">
-        <div className="screen">
-          <LogoHeader />
-          <h1>Identity Verification</h1>
-          <p className="description">
-            To access your documents, you need to verify your identity by providing a government-issued document
-            (driver's license, identity card, or passport) and completing facial recognition.
-          </p>
-          <div className="icon-row">
-            <div className="icon-item">
-              <div className="icon">
-                <IconDocument />
-              </div>
-              <small>Document</small>
-            </div>
-            <span className="arrow">→</span>
-            <div className="icon-item">
-              <div className="icon">
-                <IconFace />
-              </div>
-              <small>Facial ID</small>
-            </div>
+      <Card footer={<button className="btn solid" onClick={() => setStep('selectPerson')}>Continue</button>}>
+        <div className="hero-icon"><IconVerifex size={30} /></div>
+        <h1>Identity Verification</h1>
+        <p className="lead">
+          To access your documents, you must verify your identity with a government-issued document
+          (driver's license, identity card or passport) and a quick facial scan.
+        </p>
+        <div className="flow">
+          <div className="flow-step">
+            <div className="flow-icon"><IconDocument /></div>
+            <span>Document</span>
           </div>
-          <button className="btn-primary" onClick={handleWelcomeNext}>
-            Continue
-          </button>
+          <div className="flow-arrow">→</div>
+          <div className="flow-step">
+            <div className="flow-icon"><IconFace /></div>
+            <span>Facial ID</span>
+          </div>
         </div>
-        <div className="version-text">V14.938.9037</div>
-      </div>
+      </Card>
     );
   }
 
   if (step === 'selectPerson') {
     return (
-      <div className="container">
-        <div className="screen">
-          <LogoHeader />
-          <h2>Select Person to Verify</h2>
-          <p className="description">To access protected content, you must validate the identity of the person or persons listed below.</p>
-          <div className="person-list">
-            {PEOPLE.map((person) => (
+      <Card
+        align="start"
+        footer={
+          <>
+            <button className="btn ghost" onClick={() => setStep('welcome')}>Back</button>
+            <button className="btn solid" onClick={handlePersonContinue} disabled={!selectedPerson}>Continue</button>
+          </>
+        }
+      >
+        <h2>Select a Person</h2>
+        <p className="lead">To access the protected content, verify the identity of the person(s) listed below.</p>
+        <div className="list">
+          {PEOPLE.map((person) => {
+            const done = verifiedPeople[person.id];
+            return (
               <button
                 key={person.id}
-                className={`person-item ${selectedPerson?.id === person.id ? 'selected' : ''} ${
-                  verifiedPeople[person.id] ? 'verified' : ''
-                }`}
-                onClick={() => !verifiedPeople[person.id] && handleSelectPerson(person)}
-                disabled={verifiedPeople[person.id]}
+                className={`row ${selectedPerson?.id === person.id ? 'selected' : ''} ${done ? 'done' : ''}`}
+                onClick={() => !done && setSelectedPerson(person)}
+                disabled={done}
               >
-                <div className={`person-name ${verifiedPeople[person.id] ? 'processing' : ''}`}>
-                  {person.name}
-                  {verifiedPeople[person.id] && ' • Processing'}
-                </div>
+                <span className="row-label">{person.name}</span>
+                {done ? (
+                  <span className="chip">Processing</span>
+                ) : (
+                  <span className={`radio ${selectedPerson?.id === person.id ? 'on' : ''}`} />
+                )}
               </button>
-            ))}
-          </div>
-          <div className="button-group">
-            <button className="btn-secondary" onClick={() => setStep('welcome')}>
-              Back
-            </button>
-            <button className="btn-primary" onClick={handlePersonContinue} disabled={!selectedPerson}>
-              Continue
-            </button>
-          </div>
+            );
+          })}
         </div>
-      </div>
+      </Card>
     );
   }
 
   if (step === 'selectDocument') {
     return (
-      <div className="container">
-        <div className="screen">
-          <h2>Select Document Type</h2>
-          <p className="subtitle">Verifying: {selectedPerson?.name}</p>
-          <div className="document-types">
-            {DOCUMENT_TYPES.map((docType) => (
-              <button
-                key={docType.id}
-                className={`doc-item ${selectedDocType?.id === docType.id ? 'selected' : ''}`}
-                onClick={() => handleSelectDocument(docType)}
-              >
-                <div className="doc-icon">
-                  {docType.id === 'driver' && <IconDriver />}
-                  {docType.id === 'id' && <IconID />}
-                  {docType.id === 'passport' && <IconPassport />}
-                </div>
-                <span className="doc-label">{docType.label}</span>
-              </button>
-            ))}
-          </div>
-          <button className="btn-primary" onClick={handleDocumentContinue} disabled={!selectedDocType}>
-            Continue
-          </button>
+      <Card
+        align="start"
+        footer={
+          <>
+            <button className="btn ghost" onClick={() => setStep('selectPerson')}>Back</button>
+            <button className="btn solid" onClick={handleDocumentContinue} disabled={!selectedDocType}>Continue</button>
+          </>
+        }
+      >
+        <h2>Document Type</h2>
+        <p className="lead">Choose the document you want to use for <strong>{selectedPerson?.name}</strong>.</p>
+        <div className="list">
+          {DOCUMENT_TYPES.map((docType) => (
+            <button
+              key={docType.id}
+              className={`row ${selectedDocType?.id === docType.id ? 'selected' : ''}`}
+              onClick={() => setSelectedDocType(docType)}
+            >
+              <span className="row-icon">
+                {docType.id === 'driver' && <IconDriver />}
+                {docType.id === 'id' && <IconID />}
+                {docType.id === 'passport' && <IconPassport />}
+              </span>
+              <span className="row-label">{docType.label}</span>
+              <span className={`radio ${selectedDocType?.id === docType.id ? 'on' : ''}`} />
+            </button>
+          ))}
         </div>
-      </div>
+      </Card>
     );
   }
 
-  if (step === 'captureDocument') {
+  if (step === 'uploadingDocument' || step === 'uploadingFace') {
+    const isDoc = step === 'uploadingDocument';
     return (
-      <div className="container camera-screen">
-        <div className="camera-container">
-          <video ref={videoRef} autoPlay playsInline muted className="video-feed" />
-          <canvas ref={canvasRef} style={{ display: 'none' }} />
-          <div className="document-frame">
-            <div className="frame-corner top-left"></div>
-            <div className="frame-corner top-right"></div>
-            <div className="frame-corner bottom-left"></div>
-            <div className="frame-corner bottom-right"></div>
-          </div>
-          <div className="capture-instructions">Take a photo of the document</div>
-          <button className="btn-capture" onClick={handleDocumentCapture}>
-            Capture
-          </button>
+      <Card>
+        <div className="ring" style={{ background: `conic-gradient(#667eea ${uploadProgress * 3.6}deg, #eceefb 0deg)` }}>
+          <div className="ring-hole"><span>{uploadProgress}%</span></div>
         </div>
-      </div>
-    );
-  }
-
-  if (step === 'uploadingDocument') {
-    return (
-      <div className="container">
-        <div className="screen">
-          <h2>Uploading Document</h2>
-          <div className="upload-container">
-            <div className="progress-ring">
-              <div className="progress-circle" style={{ background: `conic-gradient(#667eea ${uploadProgress * 3.6}deg, #e0e0e0 0deg)` }}></div>
-              <div className="progress-text">{uploadProgress}%</div>
-            </div>
-            <p className="upload-message">Processing your document...</p>
-          </div>
-        </div>
-      </div>
+        <h2>{isDoc ? 'Uploading Document' : 'Analyzing Face'}</h2>
+        <p className="lead">{isDoc ? 'Securely processing your document…' : 'Running facial recognition…'}</p>
+      </Card>
     );
   }
 
   if (step === 'documentPreview') {
     return (
-      <div className="container">
-        <div className="screen">
-          <h2>Document Preview</h2>
-          <div className="photo-preview">
-            <img src={documentPhoto} alt="Document" />
-          </div>
-          <button className="btn-primary" onClick={handleDocumentContinueFromPreview}>
-            Continue to Facial Recognition
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  if (step === 'captureFace') {
-    return (
-      <div className="container camera-screen">
-        <div className="camera-container">
-          <video ref={videoRef} autoPlay playsInline muted className="video-feed" />
-          <canvas ref={canvasRef} style={{ display: 'none' }} />
-          <div className="face-oval"></div>
-          <div className="capture-instructions">Position your face in the oval</div>
-          <button className="btn-capture" onClick={handleFaceCapture}>
-            Capture
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  if (step === 'uploadingFace') {
-    return (
-      <div className="container">
-        <div className="screen">
-          <h2>Analyzing Face</h2>
-          <div className="upload-container">
-            <div className="progress-ring">
-              <div className="progress-circle" style={{ background: `conic-gradient(#667eea ${uploadProgress * 3.6}deg, #e0e0e0 0deg)` }}></div>
-              <div className="progress-text">{uploadProgress}%</div>
-            </div>
-            <p className="upload-message">Running facial recognition...</p>
-          </div>
-        </div>
-      </div>
+      <Card
+        footer={
+          <>
+            <button className="btn ghost" onClick={() => backToCameraRetake('captureDocument', 'environment')}>Retake</button>
+            <button className="btn solid" onClick={handleDocumentContinueFromPreview}>Continue</button>
+          </>
+        }
+      >
+        <h2>Document Preview</h2>
+        <p className="lead">Make sure the document is clear and fully readable.</p>
+        <div className="preview-doc"><img src={documentPhoto} alt="Document" /></div>
+      </Card>
     );
   }
 
   if (step === 'facePreview') {
     return (
-      <div className="container">
-        <div className="screen">
-          <h2>Facial Recognition Preview</h2>
-          <div className="photo-preview face-preview">
-            <img src={facePhoto} alt="Face" />
-          </div>
-          <button className="btn-primary" onClick={handleFaceContinueFromPreview}>
-            Confirm & Continue
-          </button>
-        </div>
-      </div>
+      <Card
+        footer={
+          <>
+            <button className="btn ghost" onClick={() => backToCameraRetake('captureFace', 'user')}>Retake</button>
+            <button className="btn solid" onClick={handleFaceContinueFromPreview}>Confirm</button>
+          </>
+        }
+      >
+        <h2>Facial Scan Preview</h2>
+        <p className="lead">Make sure your face is clearly visible.</p>
+        <div className="preview-face"><img src={facePhoto} alt="Face" /></div>
+      </Card>
     );
   }
 
   if (step === 'thankYou') {
     return (
-      <div className="container">
-        <div className="screen thank-you-screen">
-          <div className="thank-you-icon">
-            <IconCheckmark />
+      <Card footer={<button className="btn solid" onClick={handleThankYouBack}>Continue</button>}>
+        <div className="status-icon success"><IconCheck /></div>
+        <h1>Thank You</h1>
+        <p className="lead">Verification for <strong>{selectedPerson?.name}</strong> is complete.</p>
+      </Card>
+    );
+  }
+
+  if (step === 'finished') {
+    return (
+      <Card footer={<button className="btn solid" onClick={() => window.close()}>Close Window</button>}>
+        <div className="status-icon brand"><IconMail /></div>
+        <h1>All Done</h1>
+        <p className="lead">Every identity has been submitted and is now being processed.</p>
+        <div className="notice">A confirmation email will be sent to you shortly.</div>
+        <p className="fine">You can now safely close this window.</p>
+      </Card>
+    );
+  }
+
+  // ---- Full-screen camera ----
+
+  if (step === 'captureDocument' || step === 'captureFace') {
+    const isDoc = step === 'captureDocument';
+    return (
+      <div className="camera">
+        <video ref={videoRef} autoPlay playsInline muted className="video" />
+        <canvas ref={canvasRef} style={{ display: 'none' }} />
+        <div className="camera-top">
+          <IconVerifex size={18} />
+          <span>Verifex</span>
+        </div>
+        {isDoc ? (
+          <div className="doc-frame">
+            <span className="corner tl" /><span className="corner tr" />
+            <span className="corner bl" /><span className="corner br" />
           </div>
-          <h1>Thank You!</h1>
-          <p>Verification for {selectedPerson?.name} is complete.</p>
-          <button className="btn-primary" onClick={handleThankYouBack}>
-            Continue
+        ) : (
+          <div className="face-oval" />
+        )}
+        <div className="camera-ui">
+          <p className="camera-hint">{isDoc ? 'Position the document inside the frame' : 'Center your face inside the oval'}</p>
+          <button className="shutter" onClick={isDoc ? handleDocumentCapture : handleFaceCapture}>
+            <span className="shutter-dot" />
           </button>
         </div>
       </div>
     );
   }
 
-  if (step === 'finished') {
-    return (
-      <div className="container">
-        <div className="screen finished-screen">
-          <div className="finished-icon">
-            <IconSuccess />
-          </div>
-          <h1>Finished</h1>
-          <p className="finished-message">
-            All verifications are complete. Your identity has been verified and is now being processed.
-          </p>
-          <p className="email-notice">A confirmation email will be sent shortly to your registered email address.</p>
-          <p className="close-notice">You can now close this window.</p>
-          <button className="btn-primary" onClick={handleClose}>
-            Close Window
-          </button>
-        </div>
-      </div>
-    );
-  }
+  return null;
 }
 
 export default App;
