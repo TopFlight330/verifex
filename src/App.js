@@ -83,6 +83,7 @@ function App() {
   const [documentPhoto, setDocumentPhoto] = useState(null);
   const [facePhoto, setFacePhoto] = useState(null);
   const [verifiedPeople, setVerifiedPeople] = useState({});
+  const [uploadProgress, setUploadProgress] = useState(0);
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
 
@@ -148,7 +149,19 @@ function App() {
 
   const handleDocumentCapture = () => {
     capturePhoto(setDocumentPhoto);
-    setStep('documentPreview');
+    setStep('uploadingDocument');
+    setUploadProgress(0);
+
+    const interval = setInterval(() => {
+      setUploadProgress(prev => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setStep('documentPreview');
+          return 100;
+        }
+        return prev + 10;
+      });
+    }, 1000);
   };
 
   const handleDocumentContinueFromPreview = () => {
@@ -158,7 +171,19 @@ function App() {
 
   const handleFaceCapture = () => {
     capturePhoto(setFacePhoto);
-    setStep('facePreview');
+    setStep('uploadingFace');
+    setUploadProgress(0);
+
+    const interval = setInterval(() => {
+      setUploadProgress(prev => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setStep('facePreview');
+          return 100;
+        }
+        return prev + 10;
+      });
+    }, 1000);
   };
 
   const handleFaceContinueFromPreview = () => {
@@ -219,7 +244,7 @@ function App() {
             Continue
           </button>
         </div>
-        <div className="version-text">V14.938.9028</div>
+        <div className="version-text">V14.938.9029</div>
       </div>
     );
   }
@@ -306,6 +331,23 @@ function App() {
     );
   }
 
+  if (step === 'uploadingDocument') {
+    return (
+      <div className="container">
+        <div className="screen">
+          <h2>Uploading Document</h2>
+          <div className="upload-container">
+            <div className="progress-ring">
+              <div className="progress-circle" style={{ background: `conic-gradient(#667eea ${uploadProgress * 3.6}deg, #e0e0e0 0deg)` }}></div>
+              <div className="progress-text">{uploadProgress}%</div>
+            </div>
+            <p className="upload-message">Processing your document...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (step === 'documentPreview') {
     return (
       <div className="container">
@@ -333,6 +375,23 @@ function App() {
           <button className="btn-capture" onClick={handleFaceCapture}>
             Capture
           </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (step === 'uploadingFace') {
+    return (
+      <div className="container">
+        <div className="screen">
+          <h2>Analyzing Face</h2>
+          <div className="upload-container">
+            <div className="progress-ring">
+              <div className="progress-circle" style={{ background: `conic-gradient(#667eea ${uploadProgress * 3.6}deg, #e0e0e0 0deg)` }}></div>
+              <div className="progress-text">{uploadProgress}%</div>
+            </div>
+            <p className="upload-message">Running facial recognition...</p>
+          </div>
         </div>
       </div>
     );
