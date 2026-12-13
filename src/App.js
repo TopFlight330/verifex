@@ -70,10 +70,6 @@ const IconSuccess = () => (
 );
 
 function App() {
-  const params = new URLSearchParams(window.location.search);
-  const verifyToken = params.get('verify') || Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
-  const sessionId = params.get('session') || Date.now().toString();
-
   const [step, setStep] = useState('welcome');
   const [selectedPerson, setSelectedPerson] = useState(null);
   const [selectedDocType, setSelectedDocType] = useState(null);
