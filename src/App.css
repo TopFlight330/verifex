@@ -432,6 +432,11 @@ h2 {
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Thank You Screen */
