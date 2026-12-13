@@ -76,6 +76,13 @@ const IconVerifex = () => (
   </svg>
 );
 
+const LogoHeader = () => (
+  <div className="logo-header">
+    <IconVerifex />
+    <span>Verifex</span>
+  </div>
+);
+
 function App() {
   const [step, setStep] = useState('welcome');
   const [selectedPerson, setSelectedPerson] = useState(null);
@@ -217,9 +224,7 @@ function App() {
     return (
       <div className="container">
         <div className="screen">
-          <div className="logo-icon">
-            <IconVerifex />
-          </div>
+          <LogoHeader />
           <h1>Identity Verification</h1>
           <p className="description">
             To access your documents, you need to verify your identity by providing a government-issued document
@@ -244,7 +249,7 @@ function App() {
             Continue
           </button>
         </div>
-        <div className="version-text">V14.938.9030</div>
+        <div className="version-text">V14.938.9031</div>
       </div>
     );
   }
@@ -253,6 +258,7 @@ function App() {
     return (
       <div className="container">
         <div className="screen">
+          <LogoHeader />
           <h2>Select Person to Verify</h2>
           <p className="description">To access protected content, you must validate the identity of the person or persons listed below.</p>
           <div className="person-list">
@@ -272,9 +278,14 @@ function App() {
               </button>
             ))}
           </div>
-          <button className="btn-primary" onClick={handlePersonContinue} disabled={!selectedPerson}>
-            Continue
-          </button>
+          <div className="button-group">
+            <button className="btn-secondary" onClick={() => setStep('welcome')}>
+              Back
+            </button>
+            <button className="btn-primary" onClick={handlePersonContinue} disabled={!selectedPerson}>
+              Continue
+            </button>
+          </div>
         </div>
       </div>
     );
