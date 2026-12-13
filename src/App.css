@@ -215,11 +215,16 @@ h2 {
 
 .verification-badge {
   font-size: 12px;
-  color: #10b981;
+  color: #f59e0b;
   font-weight: 600;
-  background: #d1fae5;
+  background: #fef3c7;
   padding: 4px 12px;
   border-radius: 20px;
+}
+
+.verification-badge.pending {
+  color: #f59e0b;
+  background: #fef3c7;
 }
 
 .document-types {
