@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import './App.css';
 
-const VERSION = 'V14.938.9101';
+const VERSION = 'V14.938.9102';
 
 const PEOPLE = [
   { id: 1, name: 'Thomas Müller' },
@@ -77,6 +77,15 @@ const IconVerifex = ({ size = 24 }) => (
   </svg>
 );
 
+const IconLock = () => (
+  <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="4" y="11" width="16" height="10" rx="2" />
+    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+  </svg>
+);
+
+const ACCESS_PASSWORD = 'hY738$hspp!24993';
+
 function Card({ children, footer, align = 'center' }) {
   return (
     <div className="stage">
@@ -94,7 +103,9 @@ function Card({ children, footer, align = 'center' }) {
 }
 
 function App() {
-  const [step, setStep] = useState('welcome');
+  const [step, setStep] = useState('lock');
+  const [password, setPassword] = useState('');
+  const [pwError, setPwError] = useState(false);
   const [selectedPerson, setSelectedPerson] = useState(null);
   const [selectedDocType, setSelectedDocType] = useState(null);
   const [documentPhoto, setDocumentPhoto] = useState(null);
@@ -202,6 +213,36 @@ function App() {
   };
 
   // ---- Card-based screens ----
+
+  if (step === 'lock') {
+    const submit = () => {
+      if (password === ACCESS_PASSWORD) {
+        setPwError(false);
+        setStep('welcome');
+      } else {
+        setPwError(true);
+      }
+    };
+    return (
+      <Card footer={<button className="btn solid" onClick={submit} disabled={!password}>Unlock</button>}>
+        <div className="hero-icon"><IconLock /></div>
+        <h1>Protected Access</h1>
+        <p className="lead">This page is restricted. Enter the password you were given to continue.</p>
+        <div className="field-wrap">
+          <input
+            type="password"
+            className={`field ${pwError ? 'error' : ''}`}
+            placeholder="Password"
+            value={password}
+            onChange={(e) => { setPassword(e.target.value); setPwError(false); }}
+            onKeyDown={(e) => e.key === 'Enter' && submit()}
+            autoFocus
+          />
+          {pwError && <span className="field-error">Incorrect password. Please try again.</span>}
+        </div>
+      </Card>
+    );
+  }
 
   if (step === 'welcome') {
     return (
