@@ -18,7 +18,7 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  padding: 16px;
+  padding: 24px;
 }
 
 .screen {
@@ -27,8 +27,12 @@ body {
   padding: 48px 32px;
   width: 100%;
   max-width: 500px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   animation: slideUp 0.4s ease-out;
+  margin: 24px;
 }
 
 @keyframes slideUp {
@@ -40,6 +44,24 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.screen > * {
+  flex-shrink: 0;
+}
+
+.screen > h1,
+.screen > h2,
+.screen > p,
+.screen > .description,
+.screen > .subtitle,
+.screen > .icon-row,
+.screen > .person-list,
+.screen > .document-types,
+.screen > .thank-you-icon,
+.screen > .finished-icon {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .logo {
@@ -126,7 +148,7 @@ h2 {
   border-radius: 12px;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
-  margin-top: 32px;
+  margin-top: auto;
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -402,8 +424,7 @@ h2 {
 /* Thank You Screen */
 .thank-you-screen {
   text-align: center;
-  display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
 }
 
@@ -441,8 +462,7 @@ h2 {
 /* Finished Screen */
 .finished-screen {
   text-align: center;
-  display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
 }
 
