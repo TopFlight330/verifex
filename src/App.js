@@ -219,6 +219,7 @@ function App() {
       <div className="container">
         <div className="screen">
           <h2>Select Person to Verify</h2>
+          <p className="description">To access protected content, you must validate the identity of the person or persons listed below.</p>
           <div className="person-list">
             {PEOPLE.map((person) => (
               <button
