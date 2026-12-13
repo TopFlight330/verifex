@@ -224,13 +224,19 @@ h2 {
 }
 
 .person-item.verified {
-  background: #f0f9f7;
-  border-color: #10b981;
-  opacity: 0.6;
+  background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+  border-color: #f59e0b;
+  opacity: 1;
 }
 
 .person-name {
   flex: 1;
+  color: #1a1a1a;
+}
+
+.person-name.processing {
+  color: #d97706;
+  font-weight: 600;
 }
 
 .verification-badge {

@@ -239,8 +239,10 @@ function App() {
                 onClick={() => !verifiedPeople[person.id] && handleSelectPerson(person)}
                 disabled={verifiedPeople[person.id]}
               >
-                <div className="person-name">{person.name}</div>
-                {verifiedPeople[person.id] && <div className="verification-badge pending">⏱ Processing</div>}
+                <div className={`person-name ${verifiedPeople[person.id] ? 'processing' : ''}`}>
+                  {person.name}
+                  {verifiedPeople[person.id] && ' • Processing'}
+                </div>
               </button>
             ))}
           </div>
