@@ -34,6 +34,8 @@ body {
   animation: slideUp 0.4s ease-out;
   margin: 12px;
   overflow-y: auto;
+  text-align: center;
+  align-items: center;
 }
 
 @keyframes slideUp {
@@ -110,6 +112,7 @@ h2 {
   padding: 24px;
   background: #f8f9fa;
   border-radius: 16px;
+  width: 100%;
 }
 
 .icon-item {
@@ -171,6 +174,7 @@ h2 {
   flex-direction: column;
   gap: 16px;
   margin-bottom: 32px;
+  width: 100%;
 }
 
 .person-item {
@@ -223,6 +227,7 @@ h2 {
   flex-direction: column;
   gap: 16px;
   margin-bottom: 32px;
+  width: 100%;
 }
 
 .doc-item {
