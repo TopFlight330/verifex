@@ -240,7 +240,7 @@ function App() {
                 disabled={verifiedPeople[person.id]}
               >
                 <div className="person-name">{person.name}</div>
-                {verifiedPeople[person.id] && <div className="verification-badge pending">⏳ Pending</div>}
+                {verifiedPeople[person.id] && <div className="verification-badge pending">⏱ Processing</div>}
               </button>
             ))}
           </div>

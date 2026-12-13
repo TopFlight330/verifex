@@ -234,28 +234,30 @@ h2 {
 }
 
 .verification-badge {
-  font-size: 11px;
-  color: #f59e0b;
+  font-size: 12px;
+  color: #d97706;
   font-weight: 600;
-  background: #fffbeb;
-  padding: 6px 14px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+  padding: 8px 16px;
   border-radius: 20px;
-  border: 1.5px solid #fcd34d;
-  animation: pulse 2s infinite;
+  border: 1.5px solid #f59e0b;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
+  animation: shimmer 1.5s infinite;
+  display: inline-block;
 }
 
 .verification-badge.pending {
   color: #d97706;
-  background: #fef3c7;
-  border: 1.5px solid #fcd34d;
+  background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+  border: 1.5px solid #f59e0b;
 }
 
-@keyframes pulse {
+@keyframes shimmer {
   0%, 100% {
-    opacity: 1;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
   }
   50% {
-    opacity: 0.7;
+    box-shadow: 0 2px 12px rgba(245, 158, 11, 0.4);
   }
 }
 
