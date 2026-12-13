@@ -1,0 +1,22 @@
+name = "verifex"
+type = "javascript"
+account_id = ""
+workers_dev = true
+route = ""
+zone_id = ""
+
+[env.production]
+name = "verifex-prod"
+route = "https://verifex.example.com/*"
+
+[[env.production.routes]]
+pattern = "verifex.example.com/*"
+zone_id = ""
+
+[build]
+command = "npm run build"
+cwd = "./"
+watch_paths = ["src/**/*.js", "src/**/*.css"]
+
+[build.upload]
+format = "service-worker"
