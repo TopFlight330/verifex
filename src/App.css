@@ -560,6 +560,14 @@ h2 {
 }
 
 /* Mobile Responsive */
+.version-text {
+  font-size: 11px;
+  color: rgba(26, 26, 26, 0.5);
+  margin-top: 20px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
 @media (max-width: 600px) {
   .screen {
     padding: 32px 20px;
