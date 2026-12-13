@@ -70,7 +70,7 @@ const IconSuccess = () => (
 );
 
 const IconVerifex = () => (
-  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#667eea" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M9 11l3 3L22 4" />
     <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
   </svg>
@@ -249,7 +249,7 @@ function App() {
             Continue
           </button>
         </div>
-        <div className="version-text">V14.938.9032</div>
+        <div className="version-text">V14.938.9033</div>
       </div>
     );
   }
