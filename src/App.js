@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import './App.css';
 
-const VERSION = 'V14.938.9102';
+const VERSION = 'V14.938.9103';
 
 const PEOPLE = [
   { id: 1, name: 'Thomas Müller' },
@@ -317,7 +317,7 @@ function App() {
         }
       >
         <h2>Document Type</h2>
-        <p className="lead">Choose the document you want to use for <strong>{selectedPerson?.name}</strong>.</p>
+        <p className="lead">Choose the document you want to use for<br /><strong>{selectedPerson?.name}</strong></p>
         <div className="list">
           {DOCUMENT_TYPES.map((docType) => (
             <button
