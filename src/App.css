@@ -40,7 +40,7 @@ body {
 .screen {
   background: white;
   border-radius: 24px;
-  padding: 40px 28px;
+  padding: 40px 20px;
   width: calc(100% - 24px);
   max-width: 500px;
   max-height: calc(100vh - 24px);
@@ -278,15 +278,16 @@ h2 {
 }
 
 .doc-item {
-  padding: 20px 24px;
+  padding: 20px 20px;
   border: 2px solid #e0e0e0;
   border-radius: 12px;
   background: white;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   cursor: pointer;
   transition: all 0.2s;
+  width: 100%;
 }
 
 .doc-item:hover {
